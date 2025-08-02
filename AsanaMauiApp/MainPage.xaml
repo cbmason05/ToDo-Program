@@ -1,0 +1,95 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AsanaMauiApp.ViewModels"
+             x:Class="AsanaMauiApp.MainPage">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Picker Title="Select User"
+                ItemsSource="{Binding AvailableUsers}"
+                ItemDisplayBinding="{Binding Username}"
+                SelectedItem="{Binding SelectedUser}" />        
+
+            <Entry Placeholder="Task Name" Text="{Binding NewItem.name}" />
+            <Entry Placeholder="Description" Text="{Binding NewItem.description}" />
+
+            <Picker Title="Priority" SelectedIndex="{Binding NewItem.priority}">
+                <Picker.Items>
+                    <x:String>Low</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>High</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Completed?" VerticalOptions="Center" />
+                <CheckBox IsChecked="{Binding NewItem.isCompleted}" />
+            </StackLayout>
+
+            <Label Text="Due Date" />
+            <DatePicker Date="{Binding NewItem.DueDate}" />
+
+            <Picker Title="Select Project"
+                    ItemsSource="{Binding Projects}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedProject}" />
+
+  
+
+            <Button Text="Add Task" Clicked="OnAddClicked" />
+
+            <SearchBar Placeholder="Search tasks..."
+                       TextChanged="OnSearchTextChanged" />
+
+            <Picker Title="Sort by"
+        SelectedIndex="{Binding SelectedSortIndex, Mode=TwoWay}"
+        x:Name="SortPicker">
+                <Picker.Items>
+                    <x:String>None</x:String>
+                    <x:String>Name (A-Z)</x:String>
+                    <x:String>Priority (Low to High)</x:String>
+                    <x:String>Due Date (Soonest First)</x:String>
+                    <x:String>Project</x:String>
+                </Picker.Items>
+            </Picker>
+
+
+            <!-- Grouped ListView -->
+            <ListView ItemsSource="{Binding GroupedToDos}"
+                      IsGroupingEnabled="True"
+                      GroupDisplayBinding="{Binding ProjectName}"
+                      HeightRequest="400">
+                <ListView.GroupHeaderTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout BackgroundColor="#ddd" Padding="5">
+                                <Label Text="{Binding ProjectName}" FontAttributes="Bold" FontSize="18" />
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.GroupHeaderTemplate>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10">
+                                <Label Text="{Binding name}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding description}" FontSize="14" />
+                                <Label Text="{Binding PriorityText}" FontSize="14" />
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button Text="Export Data" Clicked="OnExportClicked" />
+            <Button Text="Import Data" Clicked="OnImportClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
